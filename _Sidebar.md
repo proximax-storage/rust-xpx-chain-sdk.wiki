@@ -3,7 +3,7 @@
 ![](https://cdn-images-1.medium.com/max/800/1*7V6dswj9R8S1gRESoONLUg.png)
 * [Home](https://github.com/proximax-storage/rust-xpx-chain-sdk/wiki/Home)
 * [Installation](https://github.com/proximax-storage/rust-xpx-chain-sdk/wiki/Menu-Installation)
-* [Examples](https://github.com/proximax-storage/rust-xpx-chain-sdk/wiki/Menu-Examples
+* [Examples](https://github.com/proximax-storage/rust-xpx-chain-sdk/wiki/Menu-Examples)
   * [Basic functions](https://github.com/proximax-storage/rust-xpx-chain-sdk/wiki/Basic-Functions)
   * [Get Accounts info](https://github.com/proximax-storage/rust-xpx-chain-sdk/wiki/Get-Account-info)
   * [Get Transactions info](https://github.com/proximax-storage/rust-xpx-chain-sdk/wiki/Get-Transactions-info)
