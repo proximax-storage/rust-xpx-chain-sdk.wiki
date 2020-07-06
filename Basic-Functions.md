@@ -2,8 +2,8 @@
 #![deny(warnings)]
 #![warn(rust_2018_idioms)]
 
-use xpx_chain_sdk::models::account::{Account, Address, PublicAccount};
-use xpx_chain_sdk::models::network::PUBLIC_TEST;
+use xpx_chain_sdk::account::{Account, Address, PublicAccount};
+use xpx_chain_sdk::network::PUBLIC_TEST;
 
 fn main() {
     let network_type = PUBLIC_TEST;
@@ -18,7 +18,7 @@ fn main() {
     let public_account = PublicAccount::from_public_key(public_key, network_type).unwrap();
     println!("PublicAccount From Public: {}\n", public_account);
 
-    let address = Address::from_public_key(public_key, network_type);
+    let address = Address::from_public_key(public_key, network_type).unwrap();
     println!("Address From PublicKey: {}\n", address);
 
     let message = "ProximaX Limited";
