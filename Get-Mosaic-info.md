@@ -63,7 +63,7 @@ async fn main() {
 ### Get readable names for a set of mosaics
 
 - Following parameters required:
-  - **mosaicIds** - the vector of mosaic identifiers.
+  - **mosaic_ids** - the vector of mosaic identifiers.
 
 ```rust
 use xpx_chain_sdk::mosaic::MosaicId;
