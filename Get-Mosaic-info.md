@@ -5,12 +5,13 @@
 
 ```rust
 use xpx_chain_sdk::mosaic::MosaicId;
+use xpx_chain_sdk::api::SiriusClient;
 
 #[tokio::main]
 async fn main() {
     let node_url = vec!["http://bctestnet1.brimstone.xpxsirius.io:3000"];
 
-    let sirius_client = xpx_chain_sdk::api::SiriusClient::new(node_url).await;
+    let sirius_client = SiriusClient::new(node_url).await;
     let client = match sirius_client {
         Ok(resp) => resp,
         Err(err) => panic!("{}", err),
