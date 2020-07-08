@@ -12,7 +12,6 @@
   * [Get BlockChain info](https://github.com/proximax-storage/rust-xpx-chain-sdk/wiki/Get-BlockChain-info)
   * [Get Network info](https://github.com/proximax-storage/rust-xpx-chain-sdk/wiki/Get-Network-info)
   * [Get Metadata info](https://github.com/proximax-storage/rust-xpx-chain-sdk/wiki/Get-Metadata-info)
-  * [Get Account Properties info](https://github.com/proximax-storage/rust-xpx-chain-sdk/wiki/Get-Account-properties-info)
   * [Get Exchange info](https://github.com/proximax-storage/rust-xpx-chain-sdk/wiki/Get-Exchange-Offer)
   * [Get Secret lock info](https://github.com/proximax-storage/rust-xpx-chain-sdk/wiki/Get-Lock-secret-info)
   * [Get Storage info](https://github.com/proximax-storage/rust-xpx-chain-sdk/wiki/Get-Storage-info)
