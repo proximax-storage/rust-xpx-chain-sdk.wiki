@@ -344,9 +344,14 @@ async fn main() {
         Err(err) => panic!("{}", err),
     };
 
-    let accounts_id = vec![
-        "VC6LFNKEQQEI5DOAA2OJLL4XRPDNPLRJDH6T2B7X",
-        "VC4A3Z6ALFGJPYAGDK2CNE2JAXOMQKILYBVNLQFS",
+    //let accounts_id: Vec<&str> = vec![
+    //    "VC6LFNKEQQEI5DOAA2OJLL4XRPDNPLRJDH6T2B7X",
+    //    "VA46EIYLK4OEUSU5SOUOJLYICJBPRD4QOEP4ET4V",
+    //];
+
+    let accounts_id: Vec<&str> = vec![
+        "5649D09FB884424AB5E3ED16B965CF69E3048A5E641287C319AC3DE995C97FB0",
+        "94E15FAC453553A716D86DADE6EA0EB052B42D62326FB684EA54031540DD674F",
     ];
 
     let accounts_properties = client.account_api().accounts_properties(accounts_id).await;
