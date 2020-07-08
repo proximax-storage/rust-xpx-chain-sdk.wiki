@@ -28,7 +28,7 @@ async fn main() {
 }
 ```
 
-### Get transaction informations for a given array of transaction ids or hashes
+### Get transaction informations for a given vector of transaction ids or hashes
 
 - Following parameters required:
   - **transaction_ids** - vector of identifiers of transaction to get info about
@@ -93,7 +93,7 @@ async fn main() {
 }
 ```
 
-### Get transaction statuses for a given array of transaction hashes or ids
+### Get transaction statuses for a given vector of transaction hashes or ids
 
 - Following parameters required:
   - **** - identifier of transaction to get their statuses
