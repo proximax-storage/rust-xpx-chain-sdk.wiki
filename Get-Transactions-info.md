@@ -1,9 +1,7 @@
 ### Get transaction information by transaction id or hash
 
 - Following parameters required:
-  - **Transaction ID or hash** - identifier of transaction to get info about
-    - Example transaction id: "5EFDF00E65A9F700013D4886"
-    - Example transaction hash: "6D8F2FD27956B5E7536379F70694F9CA1D1069125DD120D52677755EC295F8CF"
+  - **transaction_id** - identifier of transaction to get info about
 
 ```rust
 use xpx_chain_sdk::api::SiriusClient;
@@ -18,10 +16,10 @@ async fn main() {
         Err(err) => panic!("{}", err),
     };
 
-    //let hash: &str = "5EFDF00E65A9F700013D4886";
-    let hash: &str = "6D8F2FD27956B5E7536379F70694F9CA1D1069125DD120D52677755EC295F8CF";
+    //let transaction_id: &str = "5EFDF00E65A9F700013D4886";
+    let transaction_id: &str = "6D8F2FD27956B5E7536379F70694F9CA1D1069125DD120D52677755EC295F8CF";
 
-    let transaction = client.transaction_api().get_transaction(hash).await;
+    let transaction = client.transaction_api().get_transaction(transaction_id).await;
 
     match transaction {
         Ok(tx) => println!("{}", tx),
