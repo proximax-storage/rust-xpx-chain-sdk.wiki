@@ -96,45 +96,34 @@ async fn main() {
 ### Get transaction statuses for a given array of transaction hashes or ids
 
 - Following parameters required:
-  - **[]Transaction ID or hash** - identifier of transaction to get their statuses
-    - Example transaction id: "5BB4D6E2415CD84B7971BBAA"
-    - Example transaction hash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
+  - **** - identifier of transaction to get their statuses
 
-```go
-package main
+```rust
+use xpx_chain_sdk::api::SiriusClient;
 
-import (
-    "fmt"
-    "github.com/proximax-storage/go-xpx-catapult-sdk/sdk"
-    "context"
-)
+#[tokio::main]
+async fn main() {
+    let node_url = vec!["http://bctestnet1.brimstone.xpxsirius.io:3000"];
 
-const (
-    // Catapult-api-rest server.
-    baseUrl = "http://localhost:3000"
-    // Types of network.
-    networkType = sdk.MijinTest
-)
+    let sirius_client = SiriusClient::new(node_url).await;
+    let client = match sirius_client {
+        Ok(resp) => resp,
+        Err(err) => panic!("{}", err),
+    };
 
-// Simple Transaction API request
-func main() {
+    let hashes: Vec<&str> = vec![
+        "1E58FE6DE47A69D32A278BC22D78FE9C8DE230066445417628A9997DA1A7CB3A",
+        "3030EA9495B32DA2ED75FA9E65F009C16347EFD0874B6768C707100A4D8A180B",
+    ];
 
-    conf, err := sdk.NewConfig(context.Background(), []string{baseUrl})
-    if err != nil {
-        fmt.Printf("NewConfig returned error: %s", err)
-        return
-    }
+    let transaction_status = client
+        .transaction_api()
+        .get_transactions_statuses(hashes)
+        .await;
 
-    // Use the default http client
-    client := sdk.NewClient(nil, conf)
-
-    transactionStatuses, err := client.Transaction.GetTransactionStatuses(context.Background(), []string{"C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6", "463FDEC912FC4BA3D84FEC31E8293FAE6D142FC271A71E464FDA563F056A6151"})
-    if err != nil {
-        fmt.Printf("Transaction.GetTransactionStatuses returned error: %s", err)
-        return
-    }
-    for _, transactionStatus := range transactionStatuses {
-        fmt.Printf("%s\n\n", transactionStatus.String())
+    match transaction_status {
+        Ok(status) => println!("{:?}", status),
+        Err(err) => eprintln!("{}", err),
     }
 }
 ```
