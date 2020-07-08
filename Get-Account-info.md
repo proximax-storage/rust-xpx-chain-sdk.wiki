@@ -295,3 +295,67 @@ async fn main() {
     }
 }
 ```
+
+### Get account configurable properties information.
+- Returns the configurable properties for a given account.
+- Following parameters required:
+  - **address** - The address of the account.
+
+```rust
+use xpx_chain_sdk::account::Address;
+use xpx_chain_sdk::api::SiriusClient;
+
+#[tokio::main]
+async fn main() {
+    let node_url = vec!["http://bctestnet1.brimstone.xpxsirius.io:3000"];
+
+    let sirius_client = SiriusClient::new(node_url).await;
+    let client = match sirius_client {
+        Ok(resp) => resp,
+        Err(err) => panic!("{}", err),
+    };
+
+    let address = Address::from_raw("VC6LFNKEQQEI5DOAA2OJLL4XRPDNPLRJDH6T2B7X").unwrap();
+
+    let account_properties = client.account_api().account_properties(address).await;
+
+    match account_properties {
+        Ok(properties) => println!("{}", properties),
+        Err(err) => eprintln!("{}", err),
+    }
+}
+```
+
+### Get account properties for given vector of addresses.
+- Returns the configurable properties for a given array of addresses.
+- Following parameters required:
+  - **accounts_id** - The vector of public keys or The vector of addresses.
+
+```rust
+use xpx_chain_sdk::api::SiriusClient;
+
+#[tokio::main]
+async fn main() {
+    let node_url = vec!["http://bctestnet1.brimstone.xpxsirius.io:3000"];
+
+    let sirius_client = SiriusClient::new(node_url).await;
+    let client = match sirius_client {
+        Ok(resp) => resp,
+        Err(err) => panic!("{}", err),
+    };
+
+    let accounts_id = vec![
+        "VC6LFNKEQQEI5DOAA2OJLL4XRPDNPLRJDH6T2B7X",
+        "VC4A3Z6ALFGJPYAGDK2CNE2JAXOMQKILYBVNLQFS",
+    ];
+
+    let accounts_properties = client.account_api().accounts_properties(accounts_id).await;
+
+    match accounts_properties {
+        Ok(a_properties) => a_properties
+            .into_iter()
+            .for_each(|properties| println!("{}", properties)),
+        Err(err) => eprintln!("{}", err),
+    }
+}
+```
