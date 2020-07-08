@@ -115,7 +115,7 @@ async fn main() {
 A transaction is said to be incoming regarding an account if the account is the recipient of a transaction.
 
 - Following parameters required:
-  - **public_account** - account to get incoming transactions associated
+  - **public_account** - public account to get incoming transactions associated
 
 ```rust
 use xpx_chain_sdk::account::PublicAccount;
@@ -158,7 +158,7 @@ async fn main() {
 A transaction is said to be outgoing egarding an account if the account is the sender of a transaction.
 
 - Following parameters required:
-  - **public_account** - account to get outgoing transactions associated
+  - **public_account** - public account to get outgoing transactions associated
 
 ```rust
 use xpx_chain_sdk::account::PublicAccount;
@@ -201,7 +201,7 @@ async fn main() {
 receiver and which have not yet been included in a block.
 
 - Following parameters required:
-  - **public_account** - account to get unconfirmed transactions associated
+  - **public_account** - public account to get unconfirmed transactions associated
 
 ```rust
 use xpx_chain_sdk::account::PublicAccount;
