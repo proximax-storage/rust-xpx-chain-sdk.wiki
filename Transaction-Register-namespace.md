@@ -29,7 +29,7 @@ async fn main() {
     // let deadline = Deadline::new(1, 0, 0);
     let deadline = Deadline::default();
 
-    let private_key: &str = "86258172F90639811F2ABD055747D1E11B55A64B68AED2CEA9A34FBD6C0BE790";
+    let private_key: &str = "52BFDA0BDC6456ECAF78B8D2046A8ECB1D951B5BB95EE37165627959DD7C029E";
 
     let account = Account::from_private_key(private_key, network_type).unwrap();
 
@@ -96,7 +96,7 @@ async fn main() {
     // let deadline = Deadline::new(1, 0, 0);
     let deadline = Deadline::default();
 
-    let private_key: &str = "86258172F90639811F2ABD055747D1E11B55A64B68AED2CEA9A34FBD6C0BE790";
+    let private_key: &str = "52BFDA0BDC6456ECAF78B8D2046A8ECB1D951B5BB95EE37165627959DD7C029E";
 
     let account = Account::from_private_key(private_key, network_type).unwrap();
 
