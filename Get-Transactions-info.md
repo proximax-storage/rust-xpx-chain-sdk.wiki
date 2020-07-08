@@ -33,46 +33,35 @@ async fn main() {
 ### Get transaction informations for a given array of transaction ids or hashes
 
 - Following parameters required:
-  - **[]Transaction ID or hash** - identifiers of transaction to get info about
-    - Example transaction id: "5BB4D6E2415CD84B7971BBAA"
-    - Example transaction hash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
+  - **transaction_ids** - vector of identifiers of transaction to get info about
 
-```go
-package main
+```rust
+use xpx_chain_sdk::api::SiriusClient;
 
-import (
-    "fmt"
-    "github.com/proximax-storage/go-xpx-catapult-sdk/sdk"
-    "context"
-)
+#[tokio::main]
+async fn main() {
+    let node_url = vec!["http://bctestnet1.brimstone.xpxsirius.io:3000"];
 
-const (
-    // Catapult-api-rest server.
-    baseUrl = "http://localhost:3000"
-    // Types of network.
-    networkType = sdk.MijinTest
-)
+    let sirius_client = SiriusClient::new(node_url).await;
+    let client = match sirius_client {
+        Ok(resp) => resp,
+        Err(err) => panic!("{}", err),
+    };
 
-// Simple Transaction API request
-func main() {
+    //let transaction_ids: Vec<&str> = vec!["5EFD3D1A65A9F700013D2FDE", "5EFD3E1665A9F700013D3000"];
+    let transaction_ids: Vec<&str> = vec![
+        "1E58FE6DE47A69D32A278BC22D78FE9C8DE230066445417628A9997DA1A7CB3A",
+        "3030EA9495B32DA2ED75FA9E65F009C16347EFD0874B6768C707100A4D8A180B",
+    ];
 
-    conf, err := sdk.NewConfig(context.Background(), []string{baseUrl})
-    if err != nil {
-        fmt.Printf("NewConfig returned error: %s", err)
-        return
-    }
+    let transactions = client
+        .transaction_api()
+        .get_transactions(transaction_ids)
+        .await;
 
-    // Use the default http client
-    client := sdk.NewClient(nil, conf)
-
-    // Get transaction informations for transactionIds or transactionHashes
-    transactions, err := client.Transaction.GetTransactions(context.Background(), []string{"C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6", "463FDEC912FC4BA3D84FEC31E8293FAE6D142FC271A71E464FDA563F056A6151"})
-    if err != nil {
-        fmt.Printf("Transaction.GetTransactions returned error: %s", err)
-        return
-    }
-    for _, transaction := range transactions {
-        fmt.Printf("%s\n\n", transaction.String())
+    match transactions {
+        Ok(tx) => println!("{:?}", tx),
+        Err(err) => eprintln!("{}", err),
     }
 }
 ```
@@ -80,44 +69,29 @@ func main() {
 ### Get transaction status for transaction hash or id
 
 - Following parameters required:
-  - **Transaction ID or hash** - identifier of transaction to get its status
-    - Example transaction id: "5BB4D6E2415CD84B7971BBAA"
-    - Example transaction hash: "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6"
+  - **hash** - The transaction hash.
 
-```go
-package main
+```rust
+use xpx_chain_sdk::api::SiriusClient;
 
-import (
-    "fmt"
-    "github.com/proximax-storage/go-xpx-catapult-sdk/sdk"
-    "context"
-)
+#[tokio::main]
+async fn main() {
+    let node_url = vec!["http://bctestnet1.brimstone.xpxsirius.io:3000"];
 
-const (
-    // Catapult-api-rest server.
-    baseUrl = "http://localhost:3000"
-    // Types of network.
-    networkType = sdk.MijinTest
-)
+    let sirius_client = SiriusClient::new(node_url).await;
+    let client = match sirius_client {
+        Ok(resp) => resp,
+        Err(err) => panic!("{}", err),
+    };
 
-// Simple Transaction API request
-func main() {
+    let hash: &str = "1E58FE6DE47A69D32A278BC22D78FE9C8DE230066445417628A9997DA1A7CB3A";
 
-    conf, err := sdk.NewConfig(context.Background(), []string{baseUrl})
-    if err != nil {
-        fmt.Printf("NewConfig returned error: %s", err)
-        return
+    let transaction_status = client.transaction_api().get_transaction_status(hash).await;
+
+    match transaction_status {
+        Ok(status) => println!("{}", status),
+        Err(err) => eprintln!("{}", err),
     }
-
-    // Use the default http client
-    client := sdk.NewClient(nil, conf)
-
-    transactionStatus, err := client.Transaction.GetTransactionStatus(context.Background(), "C95B61BF128BF8D7ED12B997197F2CC220BF33A19BBCF10C67B22086BED85ED6")
-    if err != nil {
-        fmt.Printf("Transaction.GetTransactionStatus returned error: %s", err)
-        return
-    }
-    fmt.Printf("%s\n\n", transactionStatus.String())
 }
 ```
 
