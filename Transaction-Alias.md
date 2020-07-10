@@ -75,7 +75,6 @@ async fn main() {
 ### Mosaic Alias Transaction
 
 Mosaic alias transaction is used to link a mosaic to a namespace.
-To create Mosaic Alias transaction use **NewMosaicAliasTransaction()**.
 
 - Following parameters required:
   - **mosaic_id** - The mosaic id which we want to link.
