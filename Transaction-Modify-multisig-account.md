@@ -59,12 +59,9 @@ async fn main() {
 
     let multi_sig_account = Account::from_private_key(MULTI_SIG_PRIVATE_KEY, network_type).unwrap();
 
-    let cosignatory_one =
-        PublicAccount::from_public_key(COSIGNATORY_ONE_PUBLIC_KEY, network_type).unwrap();
-    let cosignatory_two =
-        PublicAccount::from_public_key(COSIGNATORY_TWO_PUBLIC_KEY, network_type).unwrap();
-    let cosignatory_three =
-        PublicAccount::from_public_key(COSIGNATORY_THREE_PUBLIC_KEY, network_type).unwrap();
+    let cosignatory_one = PublicAccount::from_public_key(COSIGNATORY_ONE_PUBLIC_KEY, network_type).unwrap();
+    let cosignatory_two = PublicAccount::from_public_key(COSIGNATORY_TWO_PUBLIC_KEY, network_type).unwrap();
+    let cosignatory_three = PublicAccount::from_public_key(COSIGNATORY_THREE_PUBLIC_KEY, network_type).unwrap();
 
     let min_approval_delta: i8 = 2;
 
@@ -217,14 +214,11 @@ use xpx_chain_sdk::transaction::{
 use xpx_chain_sdk::Result;
 
 /// Future multiSig private key
-const MULTI_SIG_PUBLIC_KEY: &str =
-    "035A510072BA03B80C609F721F6CCB93E3D9FD38442FEDE684A0D50F62A1FCCC";
+const MULTI_SIG_PUBLIC_KEY: &str = "035A510072BA03B80C609F721F6CCB93E3D9FD38442FEDE684A0D50F62A1FCCC";
 
 /// Cosignature public keys
-const COSIGNATORY_ONE_PRIVATE_KEY: &str =
-    "16DBE8DC29CF06638133DEE64FC49B561CE489BF9588BE3B9670B5CB19C89369";
-const COSIGNATORY_TWO_PUBLIC_KEY: &str =
-    "40F99C433DD47CB144C2D65A871CBBE415B875512B621F89A5E385679FA5E0E7";
+const COSIGNATORY_ONE_PRIVATE_KEY: &str = "16DBE8DC29CF06638133DEE64FC49B561CE489BF9588BE3B9670B5CB19C89369";
+const COSIGNATORY_TWO_PUBLIC_KEY: &str = "40F99C433DD47CB144C2D65A871CBBE415B875512B621F89A5E385679FA5E0E7";
 
 #[tokio::main]
 async fn main() {
@@ -245,14 +239,11 @@ async fn main() {
     let deadline = Deadline::default();
     //let deadline = Deadline::new(1, 30, 0);
 
-    let multi_sig_account =
-        PublicAccount::from_public_key(MULTI_SIG_PUBLIC_KEY, network_type).unwrap();
+    let multi_sig_account = PublicAccount::from_public_key(MULTI_SIG_PUBLIC_KEY, network_type).unwrap();
 
-    let cosignatory_one =
-        Account::from_private_key(COSIGNATORY_ONE_PRIVATE_KEY, network_type).unwrap();
+    let cosignatory_one = Account::from_private_key(COSIGNATORY_ONE_PRIVATE_KEY, network_type).unwrap();
 
-    let cosignatory_two =
-        PublicAccount::from_public_key(COSIGNATORY_TWO_PUBLIC_KEY, network_type).unwrap();
+    let cosignatory_two = PublicAccount::from_public_key(COSIGNATORY_TWO_PUBLIC_KEY, network_type).unwrap();
 
     let min_approval_delta: i8 = -1;
 
