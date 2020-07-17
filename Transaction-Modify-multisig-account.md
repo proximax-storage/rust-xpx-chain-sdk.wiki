@@ -9,7 +9,7 @@ account or edit it's properties.
   - **modifications** - Array of cosigner accounts added or removed from the
     multisignature account. Multsig cosignatory modification type. Supported types are:
       - `MultisigModificationType::Add`: Add cosignatory.
-      - `MultisigModificationType::Add`: Remove cosignatory.
+      - `MultisigModificationType::Remove`: Remove cosignatory.
 
 #### How to create multisig account
 
@@ -194,7 +194,7 @@ async fn lock_fund(
   - **modifications** - Array of cosigner accounts added or removed from the
     multisignature account. Multsig cosignatory modification type. Supported types are:
       - `MultisigModificationType::Add`: Add cosignatory.
-      - `MultisigModificationType::Add`: Remove cosignatory.
+      - `MultisigModificationType::Remove`: Remove cosignatory.
 
 ```rust
 #[macro_use]
