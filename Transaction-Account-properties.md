@@ -49,7 +49,6 @@ async fn main() {
 
     let account = Account::from_private_key(private_key, network_type).unwrap();
 
-    println!("{}", account);
     let properties_address_transaction = AccountPropertiesAddressTransaction::new(
         deadline,
         AccountPropertyType::BlockAddress,
