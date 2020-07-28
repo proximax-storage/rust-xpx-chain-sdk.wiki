@@ -5,6 +5,7 @@
 An account can decide to receive transactions only from
 an allowed list of addresses. Similarly, an account can
 specify a list of addresses that don't want to receive transactions from.
+This is done via a **AccountPropertiesAddressTransaction::new()**.
 
 - Following parameters required:
   - **AccountPropertyType** - Type of address property to be updated. Supported types:
@@ -64,6 +65,88 @@ async fn main() {
     }
 
     let sig_transaction = account.sign(properties_address_transaction.unwrap(), generation_hash);
+
+    let sig_tx = match &sig_transaction {
+        Ok(sig) => sig,
+        Err(err) => panic!("{}", err),
+    };
+
+    println!("Singer: \t{}", account.public_key_string());
+    println!("Hash: \t\t{}", sig_tx.get_hash());
+
+    let response = client.transaction_api().announce(&sig_tx).await;
+
+    match response {
+        Ok(resp) => println!("{}", resp),
+        Err(err) => eprintln!("{}", err),
+    }
+}
+```
+
+#### Mosaic
+
+An account can configure a filter to permit incoming transactions only if all
+the mosaics attached are allowed. On the other hand, the account can refuse
+to accept transactions containing a mosaic listed as blocked.
+This is done via a **AccountPropertiesMosaicTransaction::new()**.
+
+- Following parameters required:
+  - **AccountPropertyType** - Type of address property to be updated. Supported types:
+    - `BlockMosaic`
+    - `AllowMosaic`
+  - **AccountPropertiesMosaicModification** - The array of mosaic
+  modifications to be added or removed. Modifications consists from:
+    - Types of modification update:
+      - `ADD_PROPERTY`
+      - `REMOVE_PROPERTY`
+    - **MosaicID** - mosaic identifier
+
+```rust
+use xpx_chain_sdk::account::{
+    Account, AccountPropertiesMosaicModification, AccountPropertyType, ADD_PROPERTY,
+};
+use xpx_chain_sdk::api::SiriusClient;
+use xpx_chain_sdk::mosaic::MosaicId;
+use xpx_chain_sdk::transaction::{AccountPropertiesMosaicTransaction, Deadline};
+
+#[tokio::main]
+async fn main() {
+    let node_url = vec!["http://bctestnet1.brimstone.xpxsirius.io:3000"];
+
+    let sirius_client = SiriusClient::new(node_url).await;
+    let client = match sirius_client {
+        Ok(resp) => resp,
+        Err(err) => panic!("{}", err),
+    };
+
+    let generation_hash = client.generation_hash();
+
+    // let network_type = xpx_chain_sdk::network::PUBLIC_TEST;
+    let network_type = client.network_type();
+
+    // Deadline default 1 hour
+    // let deadline = Deadline::new(1, 0, 0);
+    let deadline = Deadline::default();
+
+    let private_key: &str = "EE5D1277A862A449173C55454740BEE1A29AB837A97507021340B6EA68909097";
+
+    let account = Account::from_private_key(private_key, network_type).unwrap();
+
+    let properties_mosaic_transaction = AccountPropertiesMosaicTransaction::new(
+        deadline,
+        AccountPropertyType::BlockMosaic,
+        vec![AccountPropertiesMosaicModification::new(
+            ADD_PROPERTY,
+            MosaicId::from_hex("57701A9B6E746988").unwrap(),
+        )],
+        network_type,
+    );
+
+    if let Err(err) = &properties_mosaic_transaction {
+        panic!("{}", err)
+    }
+
+    let sig_transaction = account.sign(properties_mosaic_transaction.unwrap(), generation_hash);
 
     let sig_tx = match &sig_transaction {
         Ok(sig) => sig,
