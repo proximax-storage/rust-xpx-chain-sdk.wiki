@@ -11,7 +11,7 @@ This is done via a **AccountPropertiesAddressTransaction::new()**.
   - **AccountPropertyType** - Type of address property to be updated. Supported types:
     - `BlockAddress`
     - `AllowAddress`
-  - **AccountPropertiesAddressModification** - The array of address
+  - **AccountPropertiesAddressModification** - The vector of address
   modifications to be added or removed. Modifications consists from:
     - Types of modification update:
       - `ADD_PROPERTY`
@@ -94,7 +94,7 @@ This is done via a **AccountPropertiesMosaicTransaction::new()**.
   - **AccountPropertyType** - Type of address property to be updated. Supported types:
     - `BlockMosaic`
     - `AllowMosaic`
-  - **AccountPropertiesMosaicModification** - The array of mosaic
+  - **AccountPropertiesMosaicModification** - The vector of mosaic
   modifications to be added or removed. Modifications consists from:
     - Types of modification update:
       - `ADD_PROPERTY`
@@ -147,6 +147,108 @@ async fn main() {
     }
 
     let sig_transaction = account.sign(properties_mosaic_transaction.unwrap(), generation_hash);
+
+    let sig_tx = match &sig_transaction {
+        Ok(sig) => sig,
+        Err(err) => panic!("{}", err),
+    };
+
+    println!("Singer: \t{}", account.public_key_string());
+    println!("Hash: \t\t{}", sig_tx.get_hash());
+
+    let response = client.transaction_api().announce(&sig_tx).await;
+
+    match response {
+        Ok(resp) => println!("{}", resp),
+        Err(err) => eprintln!("{}", err),
+    }
+}
+```
+
+#### Entity
+
+An account can allow/block announcing outgoing transactions with a
+determined type. By doing so, it increases its security, preventing
+the announcement by mistake of undesired transactions.
+This is done via a **AccountPropertiesEntityTypeTransaction::new()**.
+
+- Following parameters required:
+  - **AccountPropertyType** - Type of entity property to be updated. Supported types:
+    - `BlockTransaction`
+    - `AllowTransaction`
+  - **AccountPropertiesEntityTypeModification** - The vector of entity
+  modifications to be added\removed. Modifications consists from:
+    - Types of modification update:
+      - `ADD_PROPERTY`
+      - `REMOVE_PROPERTY`
+    - **TransactionType** - type of transaction. Supported types:
+      - `AccountRestrictionAddress`
+      - `AccountRestrictionMosaic`
+      - `AccountRestrictionEntity`
+      - `AddressAlias`
+      - `AggregateBonded`
+      - `AggregateCompleted`
+      - `LinkAccount`
+      - `Lock`
+      - `ModifyMetadataAddress`
+      - `ModifyMetadataMosaic`
+      - `ModifyMetadataNamespace`
+      - `ModifyContract`
+      - `ModifyMultisigAccount`
+      - `MosaicAlias`
+      - `MosaicDefinition`
+      - `MosaicSupplyChange`
+      - `RegisterNamespace`
+      - `SecretLock`
+      - `SecretProof`
+
+```rust
+use xpx_chain_sdk::account::{
+    Account, AccountPropertiesEntityTypeModification, AccountPropertyType, ADD_PROPERTY,
+};
+use xpx_chain_sdk::api::SiriusClient;
+use xpx_chain_sdk::transaction::{
+    AccountPropertiesEntityTypeTransaction, Deadline, TransactionType,
+};
+
+#[tokio::main]
+async fn main() {
+    let node_url = vec!["http://bctestnet1.brimstone.xpxsirius.io:3000"];
+
+    let sirius_client = SiriusClient::new(node_url).await;
+    let client = match sirius_client {
+        Ok(resp) => resp,
+        Err(err) => panic!("{}", err),
+    };
+
+    let generation_hash = client.generation_hash();
+
+    // let network_type = xpx_chain_sdk::network::PUBLIC_TEST;
+    let network_type = client.network_type();
+
+    // Deadline default 1 hour
+    // let deadline = Deadline::new(1, 0, 0);
+    let deadline = Deadline::default();
+
+    let private_key: &str = "EE5D1277A862A449173C55454740BEE1A29AB837A97507021340B6EA68909097";
+
+    let account = Account::from_private_key(private_key, network_type).unwrap();
+
+    let properties_entity_transaction = AccountPropertiesEntityTypeTransaction::new(
+        deadline,
+        AccountPropertyType::BlockTransaction,
+        vec![AccountPropertiesEntityTypeModification::new(
+            ADD_PROPERTY,
+            TransactionType::AccountLink,
+        )],
+        network_type,
+    );
+
+    if let Err(err) = &properties_entity_transaction {
+        panic!("{}", err)
+    }
+
+    let sig_transaction = account.sign(properties_entity_transaction.unwrap(), generation_hash);
 
     let sig_tx = match &sig_transaction {
         Ok(sig) => sig,
